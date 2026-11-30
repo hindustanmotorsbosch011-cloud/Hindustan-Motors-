@@ -1,0 +1,342 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hindustan Motors | Bosch Car Service</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#edf1f6;color:#172337}
+header{background:#101b2d;color:white;padding:16px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{background:#d92332;padding:12px;border-radius:10px;font-size:22px}
+.brand small{display:block;color:#bdc9d9;margin-top:4px}
+header select{padding:9px;border-radius:7px}
+.layout{display:flex;min-height:calc(100vh - 70px)}
+.sidebar{width:235px;background:#17263b;padding:15px;color:white;flex-shrink:0}
+.sidebar button{width:100%;padding:12px;margin:3px 0;background:transparent;border:0;color:#d5dfec;text-align:left;border-radius:7px;cursor:pointer;font-size:14px}
+.sidebar button:hover,.sidebar button.active{background:#d92332;color:white}
+main{padding:22px;flex:1;min-width:0}
+h1{font-size:25px;margin:0 0 7px}
+.muted{color:#6b7889;font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
+.card{background:white;border-radius:12px;padding:18px;box-shadow:0 3px 12px #17263b10}
+.card strong{display:block;font-size:27px;margin:9px 0}
+.card span{color:#687789;font-size:13px}
+.panel{background:white;padding:20px;border-radius:12px;margin-bottom:17px;box-shadow:0 3px 12px #17263b0d}
+.panel h3{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd3df;border-radius:6px;background:white;font:inherit;margin:5px 0 12px}
+textarea{min-height:75px;resize:vertical}
+label{font-size:13px;font-weight:bold;display:block}
+button.primary{background:#d92332;color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer}
+button.secondary{background:#e9edf3;color:#172337;border:0;padding:10px 14px;border-radius:7px;cursor:pointer}
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.menu-card{padding:18px;background:#202f45;color:white;border-radius:10px;cursor:pointer}
+.menu-card:hover{background:#d92332}
+.menu-card b{display:block;margin:8px 0}
+.menu-card small{color:#c1cede}
+.branch{background:#202f45;color:white;border-radius:9px;padding:16px;margin:10px 0}
+.branch small{display:block;color:#cbd5e1;margin:7px 0}
+.accessories{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.accessories label{font-weight:normal;background:#f3f5f8;padding:8px;border-radius:5px}
+.accessories input{width:auto;margin:0 5px 0 0}
+.hidden{display:none!important}
+footer{text-align:center;color:#8491a2;padding:18px;font-size:12px}
+@media(max-width:800px){
+ .layout{display:block}.sidebar{width:100%;display:grid;grid-template-columns:repeat(2,1fr)}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .menu-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){
+ main{padding:12px}.grid{grid-template-columns:1fr}
+ header{padding:12px}.sidebar{grid-template-columns:repeat(2,1fr)}
+ .menu-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media print{
+ body{background:white}
+ header,.sidebar,.no-print,footer{display:none!important}
+ .layout{display:block}
+ main{padding:0}
+ .panel{box-shadow:none;border:0;padding:5px;margin:0}
+ #jobPage{display:block!important}
+ #jobPage .panel{break-inside:avoid}
+ input,textarea{border:0;border-bottom:1px solid #aaa;border-radius:0}
+ @page{size:A4 portrait;margin:10mm}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div class="logo">⚙</div>
+  <div><b>HINDUSTAN MOTORS</b>
+   <small>BOSCH CAR SERVICE</small>
+  </div>
+ </div>
+ <select id="branch" onchange="changeBranch()">
+  <option>दोनों ब्रांच</option>
+  <option>भोगांव ब्रांच</option>
+  <option>मैनपुरी ब्रांच</option>
+ </select>
+</header>
+
+<div class="layout">
+<nav class="sidebar no-print">
+ <button class="active" onclick="showPage('dashboard',this)">▦ Dashboard</button>
+ <button onclick="showPage('jobPage',this)">▤ Job Card</button>
+ <button onclick="showPage('customers',this)">♙ Customers</button>
+ <button onclick="showPage('staff',this)">♟ Staff Management</button>
+ <button onclick="showPage('attendance',this)">◎ Face Attendance</button>
+ <button onclick="showPage('salary',this)">₹ Salary System</button>
+ <button onclick="showPage('slip',this)">▤ Salary Slip</button>
+ <button onclick="showPage('stock',this)">▣ Spare Parts / Stock</button>
+ <button onclick="showPage('accounts',this)">₹ Income & Expenses</button>
+ <button onclick="showPage('feedback',this)">☎ Feedback Calling</button>
+ <button onclick="showPage('reports',this)">▥ Reports</button>
+ <button onclick="showPage('branches',this)">⌖ Branch Details</button>
+</nav>
+
+<main>
+<section id="dashboard">
+ <h1>Workshop Dashboard</h1>
+ <p class="muted" id="branchText">दोनों ब्रांच का संयुक्त डैशबोर्ड</p>
+ <div class="cards">
+  <div class="card">📋<strong>128</strong><span>Total Job Cards</span></div>
+  <div class="card">👥<strong>24</strong><span>Total Staff</span></div>
+  <div class="card">📅<strong>18</strong><span>Today's Attendance</span></div>
+  <div class="card">📦<strong>356</strong><span>Stock Items</span></div>
+ </div>
+ <div class="panel">
+  <h3>Workshop Management</h3>
+  <div class="menu-grid">
+   <div class="menu-card" onclick="showPage('jobPage')">📋<b>New Job Card</b><small>Bosch A4 Format</small></div>
+   <div class="menu-card" onclick="showPage('customers')">👥<b>Customer Records</b><small>Customer History</small></div>
+   <div class="menu-card" onclick="showPage('attendance')">◎<b>Attendance</b><small>Camera Attendance</small></div>
+   <div class="menu-card" onclick="showPage('salary')">₹<b>Salary System</b><small>Monthly Salary</small></div>
+   <div class="menu-card" onclick="showPage('stock')">📦<b>Spare Parts</b><small>Stock Management</small></div>
+   <div class="menu-card" onclick="showPage('reports')">▥<b>Reports</b><small>Branch Reports</small></div>
+  </div>
+ </div>
+ <div class="panel"><h3>Workshop Branches</h3>
+  <p>01. Hindustan Motors – Bhogaon</p>
+  <p>02. Hindustan Motors – Mainpuri</p>
+ </div>
+</section>
+
+<section id="jobPage" class="hidden">
+ <div class="panel">
+  <div style="text-align:center">
+   <h2>HINDUSTAN MOTORS</h2>
+   <b>BOSCH CAR SERVICE</b>
+   <h2>VEHICLE JOB CARD</h2>
+   <p>Job Card No. <input placeholder="Auto Job Card Number"></p>
+  </div>
+  <h3>1. Customer Details</h3>
+  <div class="grid">
+   <label>Customer Name<input placeholder="Customer Name"></label>
+   <label>Mobile Number<input placeholder="Mobile Number"></label>
+   <label>Contact Person<input placeholder="Contact Person"></label>
+   <label>Date<input type="date"></label>
+  </div>
+  <label>Customer Address<textarea></textarea></label>
+
+  <h3>2. Vehicle Details</h3>
+  <div class="grid">
+   <label>Registration Number<input></label>
+   <label>Vehicle Model<input></label>
+   <label>Chassis Number<input></label>
+   <label>Engine Number<input></label>
+   <label>Mileage / KM<input></label>
+   <label>Model Number<input></label>
+  </div>
+
+  <h3>3. Customer Complaints / Requests</h3>
+  <textarea placeholder="ग्राहक की शिकायतें और अनुरोध"></textarea>
+
+  <h3>4. Service Advisor Instructions to Shop Floor</h3>
+  <label>Primary Jobs<textarea></textarea></label>
+  <label>Secondary Jobs<textarea></textarea></label>
+  <label>Additional Jobs<textarea></textarea></label>
+  <div class="grid">
+   <label>Service Advisor<input></label>
+   <label>Advisor Mobile<input></label>
+   <label>Promised Date<input type="date"></label>
+   <label>Promised Time<input type="time"></label>
+   <label>Estimated Amount ₹<input type="number"></label>
+   <label>Customer Representative<input></label>
+  </div>
+  <label>Additional Jobs Approval</label>
+  <select><option>Yes</option><option>No</option></select>
+
+  <h3>5. Body / Paint Damage</h3>
+  <p>C = Crack | D = Dent/Damage | S = Scratch/Spot | P = Peeling</p>
+  <label>Damage Details<textarea placeholder="गाड़ी के किस हिस्से में क्या नुकसान है"></textarea></label>
+  <div class="grid">
+   <label>Fuel Gauge<select><option>E - Empty</option><option>1/4</option><option>1/2</option><option>3/4</option><option>F - Full</option></select></label>
+   <label>Damage Marks<input placeholder="C / D / S / P"></label>
+  </div>
+
+  <h3>6. Accessories Checklist</h3>
+  <div class="accessories" id="accessories"></div>
+
+  <h3>7. Customer Declaration</h3>
+  <p>1. मेरी कार में जरूरी सामान नहीं है।</p>
+  <p>2. गाड़ी बनने पर मैं तत्काल उठाऊंगा अन्यथा गाड़ी न उठाने पर पार्किंग चार्ज दिया जाएगा।</p>
+  <label>Customer Signature<textarea placeholder="हस्ताक्षर"></textarea></label>
+
+  <h3>8. Delivery Details</h3>
+  <div class="grid">
+   <label>Delivered By<input></label>
+   <label>Delivery Time<input type="time"></label>
+   <label>Delivery Date<input type="date"></label>
+   <label>Final Inspection<select><option>OK</option><option>NOT OK</option></select></label>
+   <label>Inspector Name<input></label>
+   <label>Inspection Time / Date<input placeholder="Time / Date"></label>
+  </div>
+  <h3>9. Customer Satisfaction</h3>
+  <textarea placeholder="Customer Remarks"></textarea>
+  <label>Customer Signature<textarea></textarea></label>
+  <div class="no-print">
+   <button class="primary" onclick="window.print()">🖨 Print A4 Job Card</button>
+  </div>
+ </div>
+</section>
+
+<section id="customers" class="hidden">
+ <h1>Customer Records</h1><div class="panel">
+ <label>Search by Mobile<input placeholder="Mobile Number"></label>
+ <label>Customer Name<input placeholder="Customer Name"></label>
+ <label>Previous Job Card History<textarea></textarea></label>
+ <button class="primary" onclick="alert('Demo: Customer entry')">Add Customer Demo</button>
+ </div>
+</section>
+
+<section id="staff" class="hidden">
+ <h1>Staff Management</h1><div class="panel">
+ <label>Staff Name<input></label><label>Mobile Number<input></label>
+ <label>Staff ID<input></label><label>Role<input></label>
+ <label>Joining Date<input type="date"></label>
+ <label>Staff Photo<input type="file" accept="image/*"></label>
+ <button class="primary" onclick="alert('Demo only')">Add Staff Demo</button>
+ </div>
+</section>
+
+<section id="attendance" class="hidden">
+ <h1>Face Attendance</h1><div class="panel">
+ <h3>Staff Camera Attendance</h3>
+ <p>Camera Attendance Demo</p>
+ <video id="camera" autoplay playsinline style="width:100%;max-width:400px;background:#222;border-radius:10px"></video>
+ <br><button class="primary" onclick="startCamera()">Open Camera</button>
+ <p class="muted">यह कैमरा प्रीव्यू है, वास्तविक Face Matching या Liveness Verification नहीं।</p>
+ </div>
+</section>
+
+<section id="salary" class="hidden">
+ <h1>Salary System</h1><div class="panel">
+ <label>Staff Name<input></label><label>Monthly Salary ₹<input type="number"></label>
+ <label>Advance / Deduction ₹<input type="number"></label>
+ <label>Salary Month<input type="month"></label>
+ <button class="primary" onclick="alert('Salary Demo')">Calculate Salary</button>
+ </div>
+</section>
+
+<section id="slip" class="hidden">
+ <h1>Salary Slip</h1><div class="panel">
+ <label>Staff ID<input></label><label>Salary Month<input type="month"></label>
+ <button class="primary" onclick="window.print()">Print Slip Demo</button>
+ </div>
+</section>
+
+<section id="stock" class="hidden">
+ <h1>Spare Parts / Stock</h1><div class="panel">
+ <label>Part Name<input></label><label>Part Number<input></label>
+ <div class="grid">
+ <label>Opening Stock<input type="number"></label>
+ <label>Purchase Quantity<input type="number"></label>
+ <label>Used Quantity<input type="number"></label>
+ <label>Available Quantity<input type="number"></label>
+ </div>
+ <button class="primary" onclick="alert('Stock Demo')">Save Demo</button>
+ </div>
+</section>
+
+<section id="accounts" class="hidden">
+ <h1>Income & Expenses</h1><div class="panel">
+ <label>Type<select><option>Income</option><option>Expense</option></select></label>
+ <label>Description<input></label><label>Amount ₹<input type="number"></label>
+ <label>Date<input type="date"></label>
+ <button class="primary" onclick="alert('Accounts Demo')">Save Demo</button>
+ </div>
+</section>
+
+<section id="feedback" class="hidden">
+ <h1>Feedback Calling</h1><div class="panel">
+ <label>Customer Name<input></label>
+ <label>Mobile Number<input id="feedbackMobile"></label>
+ <label>Feedback<textarea></textarea></label>
+ <button class="primary" onclick="callCustomer()">Call Customer</button>
+ </div>
+</section>
+
+<section id="reports" class="hidden">
+ <h1>Reports</h1><div class="panel">
+ <label>From Date<input type="date"></label>
+ <label>To Date<input type="date"></label>
+ <p>Job Card · Attendance · Stock · Salary · Branch Reports</p>
+ <button class="primary" onclick="alert('Sample Report')">View Demo Report</button>
+ </div>
+</section>
+
+<section id="branches" class="hidden">
+ <h1>Branch Details</h1>
+ <div class="branch"><b>HINDUSTAN MOTORS BOSCH CAR SERVICE</b>
+ <small>निकट सत्संग व्यास, G.T. ROAD, भोगांव, मैनपुरी</small>
+ 9927774422 · 9634993343</div>
+ <div class="branch"><b>HINDUSTAN MOTORS BOSCH CAR SERVICE</b>
+ <small>निकट डॉक्टर किरण सौजिया स्कूल, कुरावली रोड, मैनपुरी</small>
+ 9927774422 · 8937993343</div>
+</section>
+
+<footer>HINDUSTAN MOTORS · BOSCH CAR SERVICE · WORKSHOP MANAGEMENT</footer>
+</main>
+</div>
+
+<script>
+function showPage(id,button){
+ document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));
+ document.getElementById(id).classList.remove("hidden");
+ document.querySelectorAll(".sidebar button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ window.scrollTo(0,0);
+}
+function changeBranch(){
+ document.getElementById("branchText").textContent=
+ document.getElementById("branch").value+" का डैशबोर्ड";
+}
+const accessoryNames=[
+"Service Book","Toolkit","Spare Wheel","Jack","Jack Handle",
+"Car Perfume","Clock","Stereo","CD Player","Mouth Pieces",
+"CD Changer","Battery","Tyres","Idols","Wheels Cover",
+"Wheels Cap","Mud Flaps","Dicky Mat","Cigarette Lighter",
+"Speakers RR/FR","Tweeters","Exl Warranty"
+];
+document.getElementById("accessories").innerHTML=accessoryNames.map((name,i)=>
+ `<label>${name}<select><option>Yes</option><option>No</option></select></label>`
+).join("");
+async function startCamera(){
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({video:true});
+  document.getElementById("camera").srcObject=stream;
+ }catch(e){alert("Camera permission नहीं मिली।")}
+}
+function callCustomer(){
+ const n=document.getElementById("feedbackMobile").value;
+ if(n)location.href="tel:"+n;
+ else alert("पहले मोबाइल नंबर डालें");
+}
+</script>
+</body>
+</html>
